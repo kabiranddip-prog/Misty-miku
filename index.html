@@ -327,33 +327,19 @@
       transform: translateY(-3px);
     }
 
-    /* Letter card tucked inside envelope until opened */
-    .envelope-card-peek {
+    /* Solid vintage envelope body & top flap */
+    .envelope-back {
       position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 46%;
-      bottom: 8%;
-      background: var(--vellum);
-      border: 1px solid rgba(176, 141, 76, 0.35);
-      padding: 12px 16px;
-      text-align: left;
-      font-family: 'Special Elite', monospace;
-      font-size: 12px;
-      color: var(--ink-muted);
-      transition: transform 0.5s ease;
+      inset: 0;
+      background: #e5d8be;
       z-index: 1;
     }
 
-    .envelope-box.is-open .envelope-card-peek {
-      transform: translateY(-28%);
-    }
-
-    .envelope-pocket {
+    .envelope-side-folds {
       position: absolute;
       inset: 0;
-      background: #ece2cc;
-      clip-path: polygon(0 100%, 0 36%, 50% 66%, 100% 36%, 100% 100%);
+      background: #ede3cd;
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
       z-index: 2;
     }
 
@@ -361,16 +347,16 @@
       position: absolute;
       inset: 0;
       background: #dfd1b5;
-      clip-path: polygon(0 0, 100% 0, 50% 60%);
-      border-bottom: 1px solid rgba(176, 141, 76, 0.45);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      border-bottom: 1px solid rgba(176, 141, 76, 0.5);
       transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
       z-index: 3;
     }
 
     .envelope-box.is-open .envelope-flap {
       transform: rotateX(165deg);
-      z-index: 1;
+      opacity: 0.35;
     }
 
     .wax-seal-btn {
@@ -586,11 +572,8 @@
         <h2 class="panel-heading">A Letter For You</h2>
 
         <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Open love letter envelope">
-          <div class="envelope-card-peek">
-            <div id="peek-salutation">Dearest Love,</div>
-            <p style="margin-top: 8px;">Unseal to read every word...</p>
-          </div>
-          <div class="envelope-pocket"></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-side-folds"></div>
           <div class="envelope-flap"></div>
           <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
             C
@@ -655,7 +638,6 @@
         document.getElementById("portrait-img").src = state.photoDataUrl;
         document.getElementById("portrait-caption-text").textContent = state.caption;
         document.getElementById("music-track-title").textContent = state.songTitle;
-        document.getElementById("peek-salutation").textContent = state.salutation;
         document.getElementById("modal-salutation").textContent = state.salutation;
         document.getElementById("modal-signature").textContent = state.signature;
       }
