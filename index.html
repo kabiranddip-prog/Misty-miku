@@ -461,4 +461,1060 @@
         <!-- 2. HERO HEADER -->
         <header class="text-center space-y-2.5 mb-10 sm:mb-14">
             <div class="flex items-center justify-center gap-2.5 sm:gap-3.5 text-brass-600">
-                <span class="w-8 sm:w-24 h-[1px] bg-gradient-to-r from-transparent via-brass-500 to-br
+                <span class="w-8 sm:w-24 h-[1px] bg-gradient-to-r from-transparent via-brass-500 to-brass-600 shrink-0"></span>
+                <span id="hero-datestamp" class="font-editorial text-[11px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.28em] text-sepia-800 font-semibold">
+                    SURREY, SUMMER 1935 &bull; A BIRTHDAY KEEPSAKE
+                </span>
+                <span class="w-8 sm:w-24 h-[1px] bg-gradient-to-l from-transparent via-brass-500 to-brass-600 shrink-0"></span>
+            </div>
+
+            <h1 id="hero-name" class="font-editorial italic text-5xl sm:text-6xl md:text-7xl font-medium text-ink-900 tracking-tight leading-[1.08]">
+                Happy Birthday, My Love
+            </h1>
+
+            <p id="hero-subtitle" class="font-editorial text-lg sm:text-xl text-sepia-800 max-w-xl mx-auto">
+                Captured in golden afternoon light, keys on heavy vellum, and a letter sealed in crimson wax.
+            </p>
+
+            <div class="pt-2 flex justify-center">
+                <button id="hero-play-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-emerald-900 hover:bg-emerald-850 border border-brass-400/85 text-vellum-50 text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-semibold shadow-sm whitespace-nowrap transition-all hover:scale-105 active:scale-95">
+                    <svg class="w-3.5 h-3.5 text-brass-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span id="hero-play-label">Play Piano &amp; Typewriter Score</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 3. TWO-COLUMN KEEPSAKE SPREAD: FRAMED PORTRAIT & WAX-SEALED LOVE LETTER -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-12 items-center">
+
+            <!-- LEFT: FRAMED PORTRAIT CARD -->
+            <section aria-label="Her Framed Keepsake Portrait" class="flex flex-col items-center">
+                <div class="emerald-heirloom-frame relative w-full max-w-[335px] sm:max-w-[365px]">
+                    <!-- Brass Corner Rivets -->
+                    <span class="absolute top-2 left-2 w-2 h-2 rounded-full bg-brass-400/80 pointer-events-none"></span>
+                    <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-brass-400/80 pointer-events-none"></span>
+                    <span class="absolute bottom-2 left-2 w-2 h-2 rounded-full bg-brass-400/80 pointer-events-none"></span>
+                    <span class="absolute bottom-2 right-2 w-2 h-2 rounded-full bg-brass-400/80 pointer-events-none"></span>
+
+                    <!-- Portrait Upload Box (#portrait-upload-box) -->
+                    <div id="portrait-upload-box" role="button" tabindex="0" aria-label="Click or tap to upload her portrait photograph" class="group relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-gradient-to-b from-vellum-100 via-vellum-200 to-vellum-300 border border-brass-400 cursor-pointer">
+                        <img id="her-photo-img" src="" alt="Framed portrait of her" class="hidden w-full h-full object-cover silver-gelatin-tone group-hover:scale-105">
+
+                        <!-- Default 1935 Sunlit Garden Silhouette Placeholder -->
+                        <div id="her-photo-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(255,252,242,0.95),rgba(214,200,174,0.55)_70%)] pointer-events-none"></div>
+
+                            <svg class="relative z-10 w-36 h-40 text-emerald-900/80 mb-2 drop-shadow-sm group-hover:scale-105 transition-transform duration-500" viewBox="0 0 160 180" fill="none" aria-hidden="true">
+                                <path d="M24 165 V 72 A 56 56 0 0 1 136 72 V 165" stroke="#8a6b32" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <path d="M32 165 V 74 A 48 48 0 0 1 128 74 V 165" stroke="#142921" stroke-width="1.2" opacity="0.45"/>
+                                <path d="M38 150 C 42 115, 58 95, 80 92 C 102 95, 118 115, 122 150" fill="rgba(42, 79, 64, 0.14)"/>
+                                <path d="M58 156 H 102 L 96 146 H 64 L 58 156 Z" fill="#142921" opacity="0.75"/>
+                                <rect x="76" y="122" width="8" height="24" fill="#142921" opacity="0.75"/>
+                                <path d="M52 118 Q 80 130 108 118 L 102 124 Q 80 133 58 124 Z" fill="#142921" opacity="0.8"/>
+                                <path d="M80 116 Q 66 96 56 116" stroke="#8a6b32" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M80 116 Q 94 96 104 116" stroke="#8a6b32" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M80 116 V 94" stroke="#8a6b32" stroke-width="1.2" stroke-linecap="round"/>
+                            </svg>
+
+                            <div class="relative z-10 space-y-1">
+                                <p class="font-editorial italic text-xl text-ink-900 font-semibold">Tap to frame her photograph</p>
+                                <p class="font-courier text-[11px] uppercase tracking-widest text-sepia-700">Silver-Gelatin Keepsake</p>
+                            </div>
+                        </div>
+
+                        <div class="absolute inset-0 bg-emerald-950/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-vellum-50/95 border border-brass-500 text-emerald-950 text-xs font-semibold tracking-wide shadow-md">
+                                Choose Her Photograph
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Inline Editable Caption -->
+                    <div class="pt-4 px-2 text-center">
+                        <input type="text" id="portrait-caption-input" aria-label="Edit portrait caption" value="Dearest — in the golden afternoon light" class="w-full text-center font-typewriter text-xs sm:text-sm text-vellum-100 tracking-wide bg-transparent border-b border-transparent hover:border-brass-400/50 focus:border-brass-300 focus:outline-none transition-colors py-1">
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label for="portrait-file-input" class="cursor-pointer inline-flex items-center gap-2 px-5 py-2 rounded-full bg-vellum-50/92 hover:bg-vellum-50 border border-brass-500/80 text-ink-900 text-xs uppercase tracking-widest font-semibold shadow-sm hover:-translate-y-0.5 transition-all">
+                        <svg class="w-3.5 h-3.5 text-brass-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <span>Upload Portrait</span>
+                    </label>
+                    <input type="file" id="portrait-file-input" accept="image/*" class="hidden">
+                </div>
+            </section>
+
+            <!-- RIGHT: WAX-SEALED ENVELOPE & LOVE LETTER TRIGGER -->
+            <section aria-label="Wax-Sealed Love Letter" class="flex flex-col items-center">
+                <div class="text-center mb-10 space-y-1">
+                    <span class="font-courier text-[11px] uppercase tracking-[0.26em] text-brass-600 font-bold">Confidential &bull; Personal</span>
+                    <h2 class="font-editorial italic text-4xl sm:text-5xl font-medium text-ink-900">The Sealed Letter</h2>
+                    <p id="envelope-instruction" class="font-editorial text-base sm:text-lg text-sepia-800">Break the crimson wax seal to open your letter</p>
+                </div>
+
+                <!-- 3D Envelope Trigger (#open-letter-btn) -->
+                <div class="envelope-stage w-full pt-12 pb-2">
+                    <div id="open-letter-btn" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open wax-sealed love letter">
+                        <div class="envelope-back"></div>
+
+                        <div class="letter-sheet">
+                            <div class="flex items-center justify-between border-b border-vellum-300 pb-2">
+                                <span id="preview-salutation" class="font-typewriter text-sm sm:text-base text-ink-900 font-bold">My Dearest,</span>
+                                <span class="font-courier text-[10px] uppercase tracking-widest text-wax-700">1935</span>
+                            </div>
+                            <p id="preview-excerpt" class="font-courier text-xs sm:text-sm text-ink-800 line-clamp-3 leading-relaxed my-2">
+                                If I could hold this single afternoon still beneath the trees, I would keep the sunlight on your face forever.
+                            </p>
+                            <div class="pt-1 flex items-center justify-between">
+                                <span class="font-courier text-[10px] uppercase tracking-widest text-brass-600 font-bold">Tap to read full letter</span>
+                                <span class="inline-flex items-center gap-1 font-editorial italic text-sm font-semibold text-wax-700">
+                                    Open Letter &rarr;
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="envelope-pocket-left"></div>
+                        <div class="envelope-pocket-right"></div>
+                        <div class="envelope-pocket-bottom"></div>
+                        <div class="emerald-silk-ribbon"></div>
+                        <div class="envelope-flap"></div>
+
+                        <!-- Crimson Wax Seal -->
+                        <div class="crimson-wax-seal" title="Break Crimson Seal">
+                            <svg class="w-9 h-9 text-brass-300 drop-shadow" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                <path d="M18 5 L25 18 L21.5 29 H14.5 L11 18 L18 5 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(223, 203, 159, 0.16)"/>
+                                <line x1="18" y1="5" x2="18" y2="17" stroke="currentColor" stroke-width="1.4"/>
+                                <circle cx="18" cy="18.5" r="2" fill="currentColor"/>
+                                <line x1="13" y1="26" x2="23" y2="26" stroke="currentColor" stroke-width="1.4"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center gap-3 min-h-[40px]">
+                        <button id="unfold-letter-btn" type="button" class="px-6 py-2.5 rounded-full bg-emerald-900 hover:bg-emerald-850 text-vellum-50 border border-brass-400 text-xs uppercase tracking-widest font-semibold shadow-md transition-all">
+                            Open Love Letter
+                        </button>
+                        <button id="reseal-letter-btn" type="button" class="hidden px-4 py-2.5 rounded-full bg-vellum-50/92 border border-brass-500/75 text-ink-900 text-xs font-semibold hover:bg-vellum-50 transition-colors">
+                            Re-seal
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 text-center py-6 px-4">
+        <div class="inline-flex items-center gap-3 text-brass-600/80 mb-1">
+            <span class="w-12 h-[1px] bg-brass-500/60"></span>
+            <span class="font-courier text-[10px] uppercase tracking-[0.28em] text-emerald-900">Finis</span>
+            <span class="w-12 h-[1px] bg-brass-500/60"></span>
+        </div>
+        <p id="footer-signature" class="font-script text-3xl sm:text-4xl text-ink-900">Ever &amp; Devotedly Yours</p>
+    </footer>
+
+    <!-- LOVE LETTER MODAL (#letter-modal) -->
+    <div id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-salutation" aria-hidden="true" class="keepsake-modal fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-emerald-950/75 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="keepsake-modal-card typewriter-vellum relative max-w-2xl w-full rounded-md shadow-2xl border-2 border-brass-500 flex flex-col max-h-[90vh] overflow-hidden scale-95 transition-transform duration-300">
+            <!-- Header Bar with Show All, Replay, Edit, Close -->
+            <div class="px-4 sm:px-6 py-3.5 bg-emerald-900 text-vellum-50 border-b border-brass-400/70 flex items-center justify-between gap-2 shrink-0">
+                <span id="modal-datestamp" class="font-courier text-[11px] sm:text-xs uppercase tracking-[0.18em] text-vellum-100 truncate">SURREY, SUMMER 1935</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="letter-show-all-btn" type="button" class="px-2.5 py-1 rounded bg-emerald-850 hover:bg-forest-700 border border-brass-400/50 text-brass-300 font-courier text-[11px] font-semibold transition-colors">
+                        Show All
+                    </button>
+                    <button id="letter-replay-btn" type="button" class="px-2.5 py-1 rounded bg-emerald-850 hover:bg-forest-700 border border-brass-400/50 text-brass-300 font-courier text-[11px] font-semibold transition-colors">
+                        Replay
+                    </button>
+                    <button id="letter-edit-btn" type="button" class="px-2.5 py-1 rounded bg-emerald-850 hover:bg-forest-700 border border-brass-400/50 text-vellum-50 font-courier text-[11px] font-semibold transition-colors">
+                        Edit
+                    </button>
+                    <button id="letter-close-btn" type="button" aria-label="Close love letter" class="px-2.5 py-1 rounded bg-wax-700 hover:bg-wax-600 border border-brass-400/50 text-vellum-50 font-courier text-[11px] font-semibold transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Letter Body -->
+            <div id="letter-scroll-container" class="p-6 sm:p-10 pl-12 sm:pl-14 overflow-y-auto letter-scroll flex-1 space-y-6">
+                <p id="modal-salutation" class="font-typewriter text-lg sm:text-xl font-bold text-ink-900">My Dearest,</p>
+
+                <div class="font-courier text-sm sm:text-base text-ink-800 leading-[1.85] whitespace-pre-line">
+                    <span id="modal-letter-body"></span><span id="typing-cursor" class="typewriter-cursor hidden" aria-hidden="true"></span>
+                </div>
+
+                <div id="modal-signature-block" class="pt-4 border-t border-vellum-300/80 flex items-end justify-between transition-opacity duration-300">
+                    <div>
+                        <span class="block font-courier text-[10px] uppercase tracking-[0.25em] text-sepia-700 mb-1">With All My Heart</span>
+                        <p id="modal-signature" class="font-script text-3xl sm:text-4xl text-ink-900">Ever &amp; Devotedly Yours</p>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-wax-700/15 border border-wax-700/40 flex items-center justify-center text-wax-700 font-editorial italic text-sm">1935</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT KEEPSAKE MODAL (#edit-modal) -->
+    <div id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" aria-hidden="true" class="keepsake-modal fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-emerald-950/75 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="keepsake-modal-card typewriter-vellum relative max-w-xl w-full rounded-md shadow-2xl border-2 border-brass-500 flex flex-col max-h-[90vh] overflow-hidden scale-95 transition-transform duration-300">
+            <!-- Header -->
+            <div class="px-5 sm:px-6 py-3.5 bg-emerald-900 text-vellum-50 border-b border-brass-400/70 flex items-center justify-between shrink-0">
+                <h2 id="edit-modal-title" class="font-editorial italic text-2xl sm:text-3xl font-semibold">Edit Keepsake</h2>
+                <button id="close-edit-btn" type="button" aria-label="Close edit modal" class="px-3 py-1 rounded bg-emerald-850 hover:bg-wax-700 border border-brass-400/50 text-vellum-50 font-courier text-xs font-semibold transition-colors">
+                    Close
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto letter-scroll space-y-5 flex-1">
+                <!-- Her Name, Title & Subtitle -->
+                <div class="space-y-3 bg-vellum-100/80 p-3.5 sm:p-4 rounded border border-vellum-300">
+                    <p class="font-courier text-[11px] font-bold uppercase tracking-widest text-emerald-900">1. Recipient, Title &amp; Subtitle</p>
+
+                    <div>
+                        <label for="input-her-name" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Main Title / Her Name</label>
+                        <input type="text" id="input-her-name" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 text-base">
+                    </div>
+
+                    <div>
+                        <label for="input-hero-subtitle" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Subtitle</label>
+                        <input type="text" id="input-hero-subtitle" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 text-sm">
+                    </div>
+
+                    <div>
+                        <label for="input-datestamp" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Header Stamp</label>
+                        <input type="text" id="input-datestamp" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 font-courier text-xs">
+                    </div>
+                </div>
+
+                <!-- Portrait Upload / Clear / Caption -->
+                <div class="space-y-3 bg-vellum-100/80 p-3.5 sm:p-4 rounded border border-vellum-300">
+                    <p class="font-courier text-[11px] font-bold uppercase tracking-widest text-emerald-900">2. Framed Portrait</p>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <label for="portrait-file-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-brass-500 bg-emerald-900 hover:bg-emerald-850 text-xs font-semibold text-vellum-50 transition-colors">
+                            <span>Upload Photo</span>
+                        </label>
+                        <button id="clear-portrait-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-vellum-400 bg-white hover:bg-vellum-200 text-xs font-semibold text-wax-700 transition-colors">
+                            <span>Clear Photo</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <label for="input-portrait-caption" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Portrait Caption</label>
+                        <input type="text" id="input-portrait-caption" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 font-typewriter text-xs">
+                    </div>
+                </div>
+
+                <!-- Custom Song Upload / Reset -->
+                <div class="space-y-3 bg-vellum-100/80 p-3.5 sm:p-4 rounded border border-vellum-300">
+                    <p class="font-courier text-[11px] font-bold uppercase tracking-widest text-emerald-900">3. Background Song</p>
+
+                    <p id="edit-song-status" class="font-courier text-xs text-sepia-800 truncate">Current: Piano &amp; Typewriter Waltz (Built-in)</p>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <label for="song-upload-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-brass-500 bg-emerald-900 hover:bg-emerald-850 text-xs font-semibold text-vellum-50 transition-colors">
+                            <span>Upload Song</span>
+                        </label>
+                        <button id="reset-song-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-vellum-400 bg-white hover:bg-vellum-200 text-xs font-semibold text-ink-900 transition-colors">
+                            <span>Reset to Waltz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Love Letter Body & Signature -->
+                <div class="space-y-3 bg-vellum-100/80 p-3.5 sm:p-4 rounded border border-vellum-300">
+                    <p class="font-courier text-[11px] font-bold uppercase tracking-widest text-emerald-900">4. Love Letter</p>
+
+                    <div>
+                        <label for="input-salutation" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Salutation</label>
+                        <input type="text" id="input-salutation" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 font-typewriter text-sm">
+                    </div>
+
+                    <div>
+                        <label for="input-letter-body" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Letter Body</label>
+                        <textarea id="input-letter-body" rows="5" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900 font-courier text-sm leading-relaxed"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="input-signature" class="block font-courier text-[11px] font-bold uppercase tracking-wider text-sepia-800 mb-1">Signature</label>
+                        <input type="text" id="input-signature" class="w-full px-3.5 py-2 rounded border border-vellum-400 focus:outline-none focus:border-emerald-900 bg-white text-ink-900">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="px-5 sm:px-6 py-3.5 bg-vellum-200/95 border-t border-vellum-300 flex items-center justify-between gap-2 shrink-0">
+                <button id="reset-all-btn" type="button" class="px-3 py-2 font-courier text-xs text-sepia-700 hover:text-wax-700 transition-colors">
+                    Reset Defaults
+                </button>
+                <button id="save-edit-btn" type="button" class="px-5 py-2.5 rounded-full bg-emerald-900 hover:bg-emerald-850 text-vellum-50 border border-brass-400 text-xs font-semibold uppercase tracking-widest shadow-md transition-all active:scale-95">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-emerald-950 text-vellum-50 px-5 py-2.5 rounded-full shadow-xl font-courier text-xs flex items-center gap-2 border border-brass-400/70">
+            <span class="w-2 h-2 rounded-full bg-brass-300"></span>
+            <span id="toast-message">Keepsake saved</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'atonement_birthday_keepsake_stable_v1';
+
+            const DEFAULT_DATA = {
+                datestamp: 'SURREY, SUMMER 1935 • A BIRTHDAY KEEPSAKE',
+                herName: 'Happy Birthday, My Love',
+                heroSubtitle: 'Captured in golden afternoon light, keys on heavy vellum, and a letter sealed in crimson wax.',
+                portraitCaption: 'Dearest — in the golden afternoon light',
+                photoDataUrl: '',
+                salutation: 'My Dearest,',
+                letterBody: 'If I could hold this single afternoon still beneath the trees, I would keep the sunlight on your face forever.\n\nHappy Birthday, my love. Every quiet glance, every shared silence, and every ordinary hour with you feels like a page from a story I never wish to put down. You are the grace in my days and the calm at the center of everything.\n\nMay this coming year bring you sunlit mornings, boundless joy, and the certainty that you are cherished beyond measure. Come back to me always—in every season, in every lifetime.',
+                signature: 'Ever & Devotedly Yours'
+            };
+
+            let appData = Object.assign({}, DEFAULT_DATA);
+            let isEnvelopeOpen = false;
+            let typingTimer = null;
+            let toastTimer = null;
+
+            // Load persisted state safely
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appData = Object.assign({}, DEFAULT_DATA, parsed);
+                }
+            } catch (err) {
+                console.warn('Could not read saved keepsake state:', err);
+            }
+
+            // DOM references populated on DOMContentLoaded
+            const refs = {};
+
+            function cacheDomRefs() {
+                const ids = [
+                    'open-edit-btn', 'music-player-pill', 'music-toggle-btn', 'vinyl-ring',
+                    'play-icon', 'pause-icon', 'track-title', 'track-subtitle', 'eq-indicator',
+                    'song-upload-input', 'hero-datestamp', 'hero-name', 'hero-subtitle',
+                    'hero-play-btn', 'hero-play-label', 'portrait-upload-box', 'her-photo-img',
+                    'her-photo-placeholder', 'portrait-caption-input', 'portrait-file-input',
+                    'envelope-instruction', 'open-letter-btn', 'preview-salutation',
+                    'preview-excerpt', 'unfold-letter-btn', 'reseal-letter-btn',
+                    'footer-signature', 'letter-modal', 'modal-datestamp',
+                    'letter-show-all-btn', 'letter-replay-btn', 'letter-edit-btn',
+                    'letter-close-btn', 'letter-scroll-container', 'modal-salutation',
+                    'modal-letter-body', 'typing-cursor', 'modal-signature-block',
+                    'modal-signature', 'edit-modal', 'close-edit-btn', 'input-her-name',
+                    'input-hero-subtitle', 'input-datestamp', 'clear-portrait-btn',
+                    'input-portrait-caption', 'edit-song-status', 'reset-song-btn',
+                    'input-salutation', 'input-letter-body', 'input-signature',
+                    'reset-all-btn', 'save-edit-btn', 'toast', 'toast-message', 'dust-canvas'
+                ];
+                ids.forEach((id) => {
+                    refs[id] = document.getElementById(id);
+                });
+            }
+
+            function showToast(message) {
+                if (!refs.toast || !refs['toast-message']) return;
+                refs['toast-message'].textContent = message;
+                refs.toast.classList.remove('opacity-0', 'translate-y-4');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    refs.toast.classList.add('opacity-0', 'translate-y-4');
+                }, 2800);
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                } catch (err) {
+                    // Fallback if photo exceeds localStorage quota: save text fields without heavy image
+                    try {
+                        const lightData = Object.assign({}, appData, { photoDataUrl: '' });
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(lightData));
+                        showToast('Photo shown for this session (storage quota full).');
+                    } catch (innerErr) {
+                        showToast('Changes applied for this session.');
+                    }
+                }
+            }
+
+            function syncBodyScrollLock() {
+                const editOpen = refs['edit-modal'] && !refs['edit-modal'].classList.contains('hidden');
+                const letterOpen = refs['letter-modal'] && !refs['letter-modal'].classList.contains('hidden');
+                document.body.style.overflow = (editOpen || letterOpen) ? 'hidden' : '';
+            }
+
+            function renderDomFromState() {
+                refs['hero-datestamp'].textContent = appData.datestamp;
+                refs['modal-datestamp'].textContent = appData.datestamp.split('•')[0].trim();
+                refs['hero-name'].textContent = appData.herName;
+                refs['hero-subtitle'].textContent = appData.heroSubtitle;
+                refs['portrait-caption-input'].value = appData.portraitCaption;
+                refs['preview-salutation'].textContent = appData.salutation;
+                refs['modal-salutation'].textContent = appData.salutation;
+                const firstLine = (appData.letterBody || '').split('\n')[0] || '';
+                refs['preview-excerpt'].textContent = firstLine;
+                refs['modal-letter-body'].textContent = appData.letterBody;
+                refs['modal-signature'].textContent = appData.signature;
+                refs['footer-signature'].textContent = appData.signature;
+
+                if (appData.photoDataUrl) {
+                    refs['her-photo-img'].src = appData.photoDataUrl;
+                    refs['her-photo-img'].classList.remove('hidden');
+                    refs['her-photo-placeholder'].classList.add('hidden');
+                } else {
+                    refs['her-photo-img'].src = '';
+                    refs['her-photo-img'].classList.add('hidden');
+                    refs['her-photo-placeholder'].classList.remove('hidden');
+                }
+            }
+
+            // ==========================================
+            // WEB AUDIO FELT-PIANO + TYPEWRITER WALTZ ENGINE
+            // ==========================================
+            class KeepsakeScorePlayer {
+                constructor() {
+                    this.ctx = null;
+                    this.isPlaying = false;
+                    this.mode = 'waltz'; // 'waltz' | 'custom'
+                    this.stepIndex = 0;
+                    this.stepTimer = null;
+                    this.customAudio = new Audio();
+                    this.customAudio.loop = true;
+
+                    // 3/4 waltz score blending lyrical felt piano with Happy Birthday melody
+                    this.notes = [
+                        { f: 293.66, d: 0.44, bass: 146.83, key: true },
+                        { f: 349.23, d: 0.44, key: false },
+                        { f: 440.00, d: 0.44, key: true },
+                        { f: 523.25, d: 0.44, bass: 130.81, key: true },
+                        { f: 440.00, d: 0.44, key: false },
+                        { f: 349.23, d: 0.44, key: true },
+
+                        { f: 261.63, d: 0.46, bass: 174.61, key: true },
+                        { f: 261.63, d: 0.34, key: true },
+                        { f: 293.66, d: 0.78, bass: 174.61, key: false },
+                        { f: 261.63, d: 0.78, bass: 220.00, key: true },
+                        { f: 349.23, d: 0.78, bass: 130.81, key: true },
+                        { f: 329.63, d: 1.35, bass: 196.00, bell: true },
+
+                        { f: 261.63, d: 0.46, bass: 130.81, key: true },
+                        { f: 261.63, d: 0.34, key: true },
+                        { f: 293.66, d: 0.78, bass: 196.00, key: false },
+                        { f: 261.63, d: 0.78, bass: 233.08, key: true },
+                        { f: 392.00, d: 0.78, bass: 174.61, key: true },
+                        { f: 349.23, d: 1.35, bass: 220.00, bell: true },
+
+                        { f: 261.63, d: 0.46, bass: 174.61, key: true },
+                        { f: 261.63, d: 0.34, key: true },
+                        { f: 523.25, d: 0.78, bass: 174.61, key: false },
+                        { f: 440.00, d: 0.78, bass: 220.00, key: true },
+                        { f: 349.23, d: 0.78, bass: 233.08, key: true },
+                        { f: 329.63, d: 0.78, bass: 196.00, key: false },
+                        { f: 293.66, d: 1.35, bass: 146.83, bell: true },
+
+                        { f: 466.16, d: 0.46, bass: 233.08, key: true },
+                        { f: 466.16, d: 0.34, key: true },
+                        { f: 440.00, d: 0.78, bass: 174.61, key: false },
+                        { f: 349.23, d: 0.78, bass: 130.81, key: true },
+                        { f: 392.00, d: 0.85, bass: 196.00, key: true },
+                        { f: 349.23, d: 1.75, bass: 174.61, bell: true }
+                    ];
+                }
+
+                ensureAudioContext() {
+                    try {
+                        if (!this.ctx) {
+                            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                            if (!AudioCtx) return false;
+                            this.ctx = new AudioCtx();
+                        }
+                        if (this.ctx.state === 'suspended') {
+                            this.ctx.resume().catch(() => {});
+                        }
+                        return true;
+                    } catch (err) {
+                        return false;
+                    }
+                }
+
+                playFeltNote(freq, duration, isBass = false) {
+                    if (!this.ctx) return;
+                    try {
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        const overtone = this.ctx.createOscillator();
+                        overtone.type = 'triangle';
+                        overtone.frequency.setValueAtTime(freq * 2, now);
+
+                        const filter = this.ctx.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(isBass ? 420 : 1120, now);
+
+                        const gain = this.ctx.createGain();
+                        const overGain = this.ctx.createGain();
+                        const peak = isBass ? 0.10 : 0.15;
+                        const decay = isBass ? duration * 2.0 : duration * 1.8;
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(peak, now + 0.035);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+
+                        overGain.gain.setValueAtTime(0.0001, now);
+                        overGain.gain.exponentialRampToValueAtTime(peak * 0.14, now + 0.02);
+                        overGain.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.55);
+
+                        osc.connect(filter);
+                        overtone.connect(overGain);
+                        overGain.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(this.ctx.destination);
+
+                        osc.start(now);
+                        overtone.start(now);
+                        osc.stop(now + decay + 0.05);
+                        overtone.stop(now + decay + 0.05);
+                    } catch (err) {
+                        // Ignore transient Web Audio scheduling errors
+                    }
+                }
+
+                playTypewriterClick(volume = 0.04) {
+                    if (!this.ensureAudioContext() || !this.ctx) return;
+                    try {
+                        const now = this.ctx.currentTime;
+                        const len = Math.max(1, Math.floor(this.ctx.sampleRate * 0.025));
+                        const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                        const data = buffer.getChannelData(0);
+                        for (let i = 0; i < len; i++) {
+                            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+                        }
+
+                        const noise = this.ctx.createBufferSource();
+                        noise.buffer = buffer;
+
+                        const filter = this.ctx.createBiquadFilter();
+                        filter.type = 'bandpass';
+                        filter.frequency.setValueAtTime(1750 + Math.random() * 400, now);
+                        filter.Q.setValueAtTime(2.2, now);
+
+                        const gain = this.ctx.createGain();
+                        gain.gain.setValueAtTime(volume, now);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+
+                        noise.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        noise.start(now);
+                    } catch (err) {
+                        // Graceful fallback if restricted
+                    }
+                }
+
+                playBell(volume = 0.035) {
+                    if (!this.ensureAudioContext() || !this.ctx) return;
+                    try {
+                        const now = this.ctx.currentTime;
+                        const osc = this.ctx.createOscillator();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(2180, now);
+
+                        const gain = this.ctx.createGain();
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.6);
+                    } catch (err) {
+                        // Graceful fallback if restricted
+                    }
+                }
+
+                tickWaltz() {
+                    if (!this.isPlaying || this.mode !== 'waltz') return;
+                    const step = this.notes[this.stepIndex];
+                    this.playFeltNote(step.f, step.d, false);
+                    if (step.bass) {
+                        this.playFeltNote(step.bass, step.d * 1.5, true);
+                    }
+                    if (step.key) {
+                        this.playTypewriterClick(0.026);
+                    }
+                    if (step.bell) {
+                        this.playBell(0.024);
+                    }
+
+                    this.stepIndex = (this.stepIndex + 1) % this.notes.length;
+                    const rest = this.stepIndex === 0 ? 1100 : 0;
+                    clearTimeout(this.stepTimer);
+                    this.stepTimer = setTimeout(() => this.tickWaltz(), step.d * 1000 + rest);
+                }
+
+                play() {
+                    if (this.mode === 'custom') {
+                        if (!this.customAudio.src) {
+                            this.mode = 'waltz';
+                        } else {
+                            this.isPlaying = true;
+                            this.updateButtons();
+                            this.customAudio.play().then(() => {
+                                this.updateButtons();
+                            }).catch(() => {
+                                this.isPlaying = false;
+                                this.updateButtons();
+                                showToast('Tap again to start custom audio.');
+                            });
+                            return;
+                        }
+                    }
+
+                    const ready = this.ensureAudioContext();
+                    this.isPlaying = true;
+                    this.updateButtons();
+                    if (ready) {
+                        this.tickWaltz();
+                    } else {
+                        showToast('Audio playback is restricted in this browser.');
+                    }
+                }
+
+                pause() {
+                    this.isPlaying = false;
+                    clearTimeout(this.stepTimer);
+                    try {
+                        this.customAudio.pause();
+                    } catch (err) {
+                        // Ignore
+                    }
+                    this.updateButtons();
+                }
+
+                toggle() {
+                    if (this.isPlaying) {
+                        this.pause();
+                    } else {
+                        this.play();
+                    }
+                }
+
+                loadCustomSong(file) {
+                    if (!file) return;
+                    if (this.customAudio.src && this.customAudio.src.startsWith('blob:')) {
+                        URL.revokeObjectURL(this.customAudio.src);
+                    }
+                    const objectUrl = URL.createObjectURL(file);
+                    this.pause();
+                    this.mode = 'custom';
+                    this.customAudio.src = objectUrl;
+                    const cleanName = file.name.replace(/\.[^/.]+$/, '') || 'Uploaded Song';
+                    refs['track-title'].textContent = cleanName;
+                    this.updateSongStatusText();
+                    this.play();
+                    showToast(`Loaded "${cleanName}".`);
+                }
+
+                resetToWaltz() {
+                    const wasPlaying = this.isPlaying;
+                    this.pause();
+                    this.mode = 'waltz';
+                    this.stepIndex = 0;
+                    if (this.customAudio.src && this.customAudio.src.startsWith('blob:')) {
+                        URL.revokeObjectURL(this.customAudio.src);
+                    }
+                    this.customAudio.removeAttribute('src');
+                    refs['track-title'].textContent = 'Piano & Typewriter Waltz';
+                    this.updateSongStatusText();
+                    if (wasPlaying) {
+                        this.play();
+                    } else {
+                        this.updateButtons();
+                    }
+                    showToast('Reset to Piano & Typewriter Waltz.');
+                }
+
+                updateSongStatusText() {
+                    if (!refs['edit-song-status']) return;
+                    const title = refs['track-title'].textContent;
+                    refs['edit-song-status'].textContent = this.mode === 'custom'
+                        ? `Current: ${title} (Custom Audio)`
+                        : 'Current: Piano & Typewriter Waltz (Built-in)';
+                }
+
+                updateButtons() {
+                    const playing = this.isPlaying;
+                    refs['music-toggle-btn'].setAttribute('aria-pressed', String(playing));
+                    refs['play-icon'].classList.toggle('hidden', playing);
+                    refs['pause-icon'].classList.toggle('hidden', !playing);
+                    refs['vinyl-ring'].classList.toggle('vinyl-spinning', playing);
+                    refs['eq-indicator'].classList.toggle('is-playing-eq', playing);
+                    refs['hero-play-label'].textContent = playing ? 'Pause Score' : 'Play Piano & Typewriter Score';
+                    refs['track-subtitle'].textContent = playing
+                        ? (this.mode === 'custom' ? 'Playing custom song' : 'Playing waltz...')
+                        : (this.mode === 'custom' ? 'Tap to play uploaded song' : 'Tap play or upload song');
+                }
+            }
+
+            const scorePlayer = new KeepsakeScorePlayer();
+
+            // ==========================================
+            // PORTRAIT PHOTO UPLOAD & COMPRESSION
+            // ==========================================
+            function compressPhotoFile(file, maxWidth = 880, quality = 0.84) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            let w = img.width || maxWidth;
+                            let h = img.height || maxWidth;
+                            if (w > maxWidth) {
+                                h = Math.round((h * maxWidth) / w);
+                                w = maxWidth;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        };
+                        img.onerror = reject;
+                        img.src = ev.target.result;
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            async function handlePortraitSelected(file) {
+                if (!file || !file.type || !file.type.startsWith('image/')) return;
+                try {
+                    appData.photoDataUrl = await compressPhotoFile(file);
+                    saveState();
+                    renderDomFromState();
+                    showToast('Her portrait has been framed.');
+                } catch (err) {
+                    showToast('Could not load that image file.');
+                }
+            }
+
+            // ==========================================
+            // LOVE LETTER MODAL & TYPEWRITER CONTROLS
+            // ==========================================
+            function stopTypewriter(showFull = true) {
+                clearTimeout(typingTimer);
+                refs['typing-cursor'].classList.add('hidden');
+                if (showFull) {
+                    refs['modal-letter-body'].textContent = appData.letterBody;
+                    refs['modal-signature-block'].classList.remove('opacity-0');
+                }
+            }
+
+            function startTypewriter() {
+                stopTypewriter(false);
+                const text = appData.letterBody || '';
+                refs['modal-letter-body'].textContent = '';
+                refs['typing-cursor'].classList.remove('hidden');
+                refs['modal-signature-block'].classList.add('opacity-0');
+
+                let idx = 0;
+                function step() {
+                    if (idx < text.length) {
+                        const ch = text[idx];
+                        refs['modal-letter-body'].textContent += ch;
+                        idx += 1;
+                        if (ch === '\n') {
+                            scorePlayer.playBell(0.03);
+                        } else if (ch !== ' ' && idx % 3 === 0) {
+                            scorePlayer.playTypewriterClick(0.03);
+                        }
+                        refs['letter-scroll-container'].scrollTop = refs['letter-scroll-container'].scrollHeight;
+                        const delay = (ch === '.' || ch === ',' || ch === '\n') ? 110 : 22;
+                        typingTimer = setTimeout(step, delay);
+                    } else {
+                        refs['typing-cursor'].classList.add('hidden');
+                        refs['modal-signature-block'].classList.remove('opacity-0');
+                        scorePlayer.playBell(0.04);
+                    }
+                }
+                step();
+            }
+
+            function setEnvelopeUnfolded(unfolded) {
+                isEnvelopeOpen = unfolded;
+                refs['open-letter-btn'].classList.toggle('is-open', unfolded);
+                refs['open-letter-btn'].setAttribute('aria-expanded', String(unfolded));
+                refs['reseal-letter-btn'].classList.toggle('hidden', !unfolded);
+                refs['envelope-instruction'].textContent = unfolded
+                    ? 'Tap the letter to open the full vellum page'
+                    : 'Break the crimson wax seal to open your letter';
+            }
+
+            function openLetterModal(animate = true) {
+                setEnvelopeUnfolded(true);
+                closeEditModal(false);
+
+                refs['letter-modal'].classList.remove('hidden');
+                refs['letter-modal'].classList.add('flex');
+                refs['letter-modal'].setAttribute('aria-hidden', 'false');
+                syncBodyScrollLock();
+
+                requestAnimationFrame(() => {
+                    refs['letter-modal'].classList.add('is-open');
+                });
+
+                if (animate) {
+                    startTypewriter();
+                } else {
+                    stopTypewriter(true);
+                }
+            }
+
+            function closeLetterModal(unlockScroll = true) {
+                stopTypewriter(true);
+                refs['letter-modal'].classList.remove('is-open');
+                refs['letter-modal'].setAttribute('aria-hidden', 'true');
+                refs['letter-modal'].classList.add('hidden');
+                refs['letter-modal'].classList.remove('flex');
+                if (unlockScroll) {
+                    syncBodyScrollLock();
+                }
+            }
+
+            // ==========================================
+            // EDIT KEEPSAKE MODAL (#edit-modal)
+            // ==========================================
+            function openEditModal() {
+                closeLetterModal(false);
+
+                refs['input-her-name'].value = appData.herName;
+                refs['input-hero-subtitle'].value = appData.heroSubtitle;
+                refs['input-datestamp'].value = appData.datestamp;
+                refs['input-portrait-caption'].value = appData.portraitCaption;
+                refs['input-salutation'].value = appData.salutation;
+                refs['input-letter-body'].value = appData.letterBody;
+                refs['input-signature'].value = appData.signature;
+                scorePlayer.updateSongStatusText();
+
+                refs['edit-modal'].classList.remove('hidden');
+                refs['edit-modal'].classList.add('flex');
+                refs['edit-modal'].setAttribute('aria-hidden', 'false');
+                syncBodyScrollLock();
+
+                requestAnimationFrame(() => {
+                    refs['edit-modal'].classList.add('is-open');
+                });
+            }
+
+            function closeEditModal(unlockScroll = true) {
+                refs['edit-modal'].classList.remove('is-open');
+                refs['edit-modal'].setAttribute('aria-hidden', 'true');
+                refs['edit-modal'].classList.add('hidden');
+                refs['edit-modal'].classList.remove('flex');
+                if (unlockScroll) {
+                    syncBodyScrollLock();
+                }
+            }
+
+            function saveEditedKeepsake() {
+                appData.herName = refs['input-her-name'].value.trim() || DEFAULT_DATA.herName;
+                appData.heroSubtitle = refs['input-hero-subtitle'].value.trim() || DEFAULT_DATA.heroSubtitle;
+                appData.datestamp = refs['input-datestamp'].value.trim() || DEFAULT_DATA.datestamp;
+                appData.portraitCaption = refs['input-portrait-caption'].value.trim() || DEFAULT_DATA.portraitCaption;
+                appData.salutation = refs['input-salutation'].value.trim() || DEFAULT_DATA.salutation;
+                appData.letterBody = refs['input-letter-body'].value.trim() || DEFAULT_DATA.letterBody;
+                appData.signature = refs['input-signature'].value.trim() || DEFAULT_DATA.signature;
+
+                saveState();
+                renderDomFromState();
+                closeEditModal(true);
+                showToast('Keepsake changes saved.');
+            }
+
+            function resetAllDefaults() {
+                appData = Object.assign({}, DEFAULT_DATA);
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                } catch (err) {
+                    // Ignore
+                }
+                renderDomFromState();
+                openEditModal();
+                showToast('Restored default keepsake.');
+            }
+
+            // ==========================================
+            // AMBIENT SUNLIT DUST MOTES CANVAS
+            // ==========================================
+            function initAmbientDust() {
+                const canvas = refs['dust-canvas'];
+                if (!canvas || !canvas.getContext) return;
+                const ctx = canvas.getContext('2d');
+                let motes = [];
+
+                const palette = [
+                    'rgba(176, 141, 76, 0.42)',
+                    'rgba(203, 176, 122, 0.48)',
+                    'rgba(42, 79, 64, 0.22)',
+                    'rgba(250, 246, 238, 0.65)'
+                ];
+
+                function sizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+
+                function createMotes() {
+                    const count = window.innerWidth < 640 ? 24 : 42;
+                    motes = Array.from({ length: count }, () => ({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2.2 + 0.9,
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: (Math.random() - 0.5) * 0.2 - 0.06,
+                        phase: Math.random() * Math.PI * 2,
+                        color: palette[Math.floor(Math.random() * palette.length)]
+                    }));
+                }
+
+                sizeCanvas();
+                createMotes();
+
+                window.addEventListener('resize', () => {
+                    sizeCanvas();
+                    createMotes();
+                });
+
+                function drawFrame() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < motes.length; i++) {
+                        const m = motes[i];
+                        m.phase += 0.014;
+                        m.x += m.vx + Math.sin(m.phase) * 0.18;
+                        m.y += m.vy + Math.cos(m.phase * 0.8) * 0.14;
+
+                        if (m.x < -10) m.x = canvas.width + 10;
+                        if (m.x > canvas.width + 10) m.x = -10;
+                        if (m.y < -10) m.y = canvas.height + 10;
+                        if (m.y > canvas.height + 10) m.y = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                        ctx.fillStyle = m.color;
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(drawFrame);
+                }
+
+                requestAnimationFrame(drawFrame);
+            }
+
+            // ==========================================
+            // ATTACH ALL EVENT LISTENERS ON DOMCONTENTLOADED
+            // ==========================================
+            document.addEventListener('DOMContentLoaded', () => {
+                cacheDomRefs();
+                renderDomFromState();
+                scorePlayer.updateButtons();
+                scorePlayer.updateSongStatusText();
+                initAmbientDust();
+
+                // 1. Music controls
+                refs['music-toggle-btn'].addEventListener('click', () => scorePlayer.toggle());
+                refs['hero-play-btn'].addEventListener('click', () => scorePlayer.toggle());
+                refs['song-upload-input'].addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) scorePlayer.loadCustomSong(file);
+                    e.target.value = '';
+                });
+                refs['reset-song-btn'].addEventListener('click', () => scorePlayer.resetToWaltz());
+
+                // 2. Portrait photo & caption
+                refs['portrait-upload-box'].addEventListener('click', () => refs['portrait-file-input'].click());
+                refs['portrait-upload-box'].addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        refs['portrait-file-input'].click();
+                    }
+                });
+                refs['portrait-file-input'].addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) handlePortraitSelected(file);
+                    e.target.value = '';
+                });
+                refs['portrait-caption-input'].addEventListener('input', (e) => {
+                    appData.portraitCaption = e.target.value;
+                    saveState();
+                });
+                refs['clear-portrait-btn'].addEventListener('click', () => {
+                    appData.photoDataUrl = '';
+                    saveState();
+                    renderDomFromState();
+                    showToast('Cleared portrait photograph.');
+                });
+
+                // 3. Wax-sealed envelope & love letter modal
+                refs['open-letter-btn'].addEventListener('click', () => openLetterModal(true));
+                refs['open-letter-btn'].addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLetterModal(true);
+                    }
+                });
+                refs['unfold-letter-btn'].addEventListener('click', () => openLetterModal(true));
+                refs['reseal-letter-btn'].addEventListener('click', () => setEnvelopeUnfolded(false));
+                refs['letter-show-all-btn'].addEventListener('click', () => stopTypewriter(true));
+                refs['letter-replay-btn'].addEventListener('click', () => startTypewriter());
+                refs['letter-edit-btn'].addEventListener('click', () => openEditModal());
+                refs['letter-close-btn'].addEventListener('click', () => closeLetterModal(true));
+                refs['letter-modal'].addEventListener('click', (e) => {
+                    if (e.target === refs['letter-modal']) closeLetterModal(true);
+                });
+
+                // 4. Edit modal (#edit-modal)
+                refs['open-edit-btn'].addEventListener('click', () => openEditModal());
+                refs['close-edit-btn'].addEventListener('click', () => closeEditModal(true));
+                refs['edit-modal'].addEventListener('click', (e) => {
+                    if (e.target === refs['edit-modal']) closeEditModal(true);
+                });
+                refs['save-edit-btn'].addEventListener('click', () => saveEditedKeepsake());
+                refs['reset-all-btn'].addEventListener('click', () => resetAllDefaults());
+
+                // 5. Global Escape key dismissal for open modals
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Escape') return;
+                    if (!refs['edit-modal'].classList.contains('hidden')) {
+                        closeEditModal(true);
+                    } else if (!refs['letter-modal'].classList.contains('hidden')) {
+                        closeLetterModal(true);
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
+```
