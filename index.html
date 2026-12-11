@@ -311,9 +311,9 @@
     .envelope-stage {
       position: relative;
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       margin: 0 auto 18px;
-      padding-top: 38px;
+      padding-top: 46px;
     }
 
     .envelope-box {
@@ -321,13 +321,13 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       cursor: pointer;
-      filter: drop-shadow(0 14px 22px rgba(20, 41, 33, 0.15));
-      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 16px 24px rgba(28, 20, 10, 0.22));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
 
     .envelope-box:hover {
-      transform: translateY(-3px);
-      filter: drop-shadow(0 18px 26px rgba(20, 41, 33, 0.2));
+      transform: translateY(-4px);
+      filter: drop-shadow(0 20px 28px rgba(28, 20, 10, 0.28));
     }
 
     .envelope-svg {
@@ -338,42 +338,32 @@
       overflow: visible;
     }
 
-    .envelope-back-svg {
+    .envelope-base-svg {
       z-index: 1;
-    }
-
-    .envelope-pocket-svg {
-      z-index: 3;
-    }
-
-    .envelope-flap-svg {
-      z-index: 4;
-      transform-origin: 200px 2px;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
     /* Sliding vellum letter sheet */
     .letter-slide-card {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 16%;
-      bottom: 10%;
+      left: 7%;
+      right: 7%;
+      top: 15%;
+      bottom: 8%;
       background:
         linear-gradient(90deg, transparent 22px, var(--margin-red) 22px, var(--margin-red) 23px, transparent 23px),
-        var(--vellum);
-      border: 1px solid rgba(176, 141, 76, 0.55);
+        linear-gradient(180deg, #fffdf8 0%, #f7efe0 100%);
+      border: 1px solid rgba(155, 118, 56, 0.55);
       border-radius: 2px;
       padding: 12px 14px 12px 30px;
       text-align: left;
-      box-shadow: 0 -3px 12px rgba(20, 41, 33, 0.12);
-      transform: translateY(28%);
+      box-shadow: 0 -6px 16px rgba(32, 22, 10, 0.16);
+      transform: translateY(26%) rotate(0deg);
       opacity: 0;
       z-index: 2;
       pointer-events: none;
       transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.22s ease;
+        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.24s ease;
     }
 
     .letter-slide-salutation {
@@ -400,80 +390,110 @@
       width: 65%;
     }
 
-    /* Wax seal button */
+    /* Front side & bottom flaps sit over the lower letter edge */
+    .envelope-front-svg {
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top flap pivots smoothly from top edge */
+    .envelope-flap-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      transform-origin: 50% 1%;
+      transform: perspective(950px) rotateX(0deg);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .envelope-flap-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Organic crimson wax seal */
     .wax-seal-btn {
       position: absolute;
       left: 50%;
       top: 56%;
-      transform: translate(-50%, -50%) scale(1);
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      border: 2px solid #9e3232;
-      background: radial-gradient(circle at 32% 28%, #a62b2b, var(--crimson) 62%, var(--crimson-dark));
-      color: #f7e9c6;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 23px;
-      font-weight: 600;
-      display: grid;
-      place-items: center;
+      width: 72px;
+      height: 72px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      transform-origin: center center;
       cursor: pointer;
       z-index: 5;
       opacity: 1;
-      box-shadow:
-        0 6px 14px rgba(88, 17, 17, 0.38),
-        inset 0 1px 2px rgba(255, 224, 185, 0.35);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      filter: drop-shadow(0 6px 10px rgba(45, 10, 10, 0.42));
+      transition:
+        transform 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.28s ease;
     }
 
     .wax-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.06);
+      transform: translate(-50%, -50%) scale(1.06) rotate(-2deg);
     }
 
-    /* Opening animation */
-    .envelope-box.is-open .envelope-flap-svg {
-      transform: scaleY(-0.85) translateY(-4px);
-      opacity: 0.45;
-      z-index: 1;
+    .wax-seal-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
 
+    /* Opening physics: seal breaks away -> top flap lifts back -> letter slides up smoothly */
     .envelope-box.is-open .wax-seal-btn {
-      transform: translate(-50%, -50%) scale(0.55);
+      transform: translate(-50%, -44%) scale(0.72) rotate(-14deg);
       opacity: 0;
       pointer-events: none;
+      transition:
+        transform 0.34s cubic-bezier(0.36, 0, 0.66, -0.56),
+        opacity 0.22s ease;
+    }
+
+    .envelope-box.is-open .envelope-flap-wrap {
+      transform: perspective(950px) rotateX(158deg);
+      z-index: 1;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     }
 
     .envelope-box.is-open .letter-slide-card {
       opacity: 1;
-      transform: translateY(-28%);
+      transform: translateY(-33%) rotate(-0.8deg);
       z-index: 2;
       transition:
-        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
-        opacity 0.22s ease 0.1s;
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.26s,
+        opacity 0.24s ease 0.22s;
     }
 
-    /* Closing animation */
+    /* Closing physics: letter slides back in -> flap folds down -> seal settles back */
     .envelope-box.is-closing .letter-slide-card {
       opacity: 0;
-      transform: translateY(28%);
+      transform: translateY(26%) rotate(0deg);
       z-index: 2;
       transition:
-        transform 0.42s cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 0.32s ease 0.08s;
+        transform 0.46s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.32s ease 0.1s;
     }
 
-    .envelope-box.is-closing .envelope-flap-svg {
-      transform: scaleY(1) translateY(0);
-      opacity: 1;
+    .envelope-box.is-closing .envelope-flap-wrap {
+      transform: perspective(950px) rotateX(0deg);
       z-index: 4;
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.16s, opacity 0.35s ease 0.16s;
+      transition: transform 0.54s cubic-bezier(0.32, 0.72, 0, 1) 0.18s;
     }
 
     .envelope-box.is-closing .wax-seal-btn {
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
       opacity: 1;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.28s ease 0.35s;
+      transition:
+        transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.44s,
+        opacity 0.28s ease 0.44s;
     }
 
     .envelope-hint {
@@ -515,7 +535,7 @@
       background: rgba(13, 28, 22, 0.72);
       backdrop-filter: blur(3px);
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.3s ease;
     }
 
     .modal-backdrop.is-open {
@@ -534,8 +554,8 @@
       padding: 26px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       position: relative;
-      transform: translateY(14px) scale(0.98);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .modal-backdrop.is-open .modal-dialog {
@@ -672,19 +692,35 @@
 
         <div class="envelope-stage">
           <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Open love letter envelope">
-            <!-- Back & inner shadow -->
-            <svg class="envelope-svg envelope-back-svg" viewBox="0 0 400 300" aria-hidden="true">
+            <!-- Aged parchment back & interior -->
+            <svg class="envelope-svg envelope-base-svg" viewBox="0 0 400 300" aria-hidden="true">
               <defs>
-                <linearGradient id="envBackGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#e3d5b7" />
-                  <stop offset="100%" stop-color="#d5c39f" />
+                <linearGradient id="parchmentBase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2e4c7" />
+                  <stop offset="45%" stop-color="#e5cf9f" />
+                  <stop offset="100%" stop-color="#c9a86e" />
                 </linearGradient>
+                <radialGradient id="agedSpot1" cx="18%" cy="22%" r="35%">
+                  <stop offset="0%" stop-color="#9e7238" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#9e7238" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="agedSpot2" cx="88%" cy="78%" r="38%">
+                  <stop offset="0%" stop-color="#8b5e28" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#8b5e28" stop-opacity="0" />
+                </radialGradient>
+                <filter id="flapShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#432c0d" flood-opacity="0.28" />
+                </filter>
               </defs>
-              <rect x="2" y="2" width="396" height="296" rx="6" fill="url(#envBackGrad)" stroke="#b89858" stroke-width="2" />
-              <polygon points="4,4 396,4 200,152" fill="#cbb791" opacity="0.55" />
+
+              <rect x="2" y="2" width="396" height="296" rx="2" fill="url(#parchmentBase)" stroke="#8d6c38" stroke-width="1.5" />
+              <rect x="2" y="2" width="396" height="296" rx="2" fill="url(#agedSpot1)" />
+              <rect x="2" y="2" width="396" height="296" rx="2" fill="url(#agedSpot2)" />
+              <!-- Recessed pocket shadow inside envelope -->
+              <polygon points="4,92 200,192 396,92 396,296 4,296" fill="#bfa068" opacity="0.45" />
             </svg>
 
-            <!-- Sliding letter card -->
+            <!-- Letter sheet sliding up out of the envelope -->
             <div class="letter-slide-card" aria-hidden="true">
               <div id="slide-salutation" class="letter-slide-salutation">Dearest Love,</div>
               <div class="letter-slide-lines">
@@ -694,35 +730,80 @@
               </div>
             </div>
 
-            <!-- Front lower pocket with realistic paper fold lines -->
-            <svg class="envelope-svg envelope-pocket-svg" viewBox="0 0 400 300" aria-hidden="true">
+            <!-- Front side & bottom flaps with curved corners matching reference -->
+            <svg class="envelope-svg envelope-front-svg" viewBox="0 0 400 300" aria-hidden="true">
               <defs>
-                <linearGradient id="envPocketGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f3ead7" />
-                  <stop offset="100%" stop-color="#e5d7ba" />
+                <linearGradient id="parchmentFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5e9cf" />
+                  <stop offset="55%" stop-color="#e7d2a7" />
+                  <stop offset="100%" stop-color="#cfa96c" />
+                </linearGradient>
+                <linearGradient id="parchmentBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ebd7b0" />
+                  <stop offset="100%" stop-color="#cca76a" />
                 </linearGradient>
               </defs>
-              <polygon points="2,102 200,204 398,102 398,298 2,298" fill="url(#envPocketGrad)" stroke="#b89858" stroke-width="1.5" stroke-linejoin="round" />
-              <line x1="2" y1="298" x2="200" y2="204" stroke="#c7ab72" stroke-width="1.5" />
-              <line x1="398" y1="298" x2="200" y2="204" stroke="#c7ab72" stroke-width="1.5" />
-              <line x1="2" y1="297" x2="200" y2="203" stroke="#fffdf7" stroke-width="1" opacity="0.8" />
-              <line x1="398" y1="297" x2="200" y2="203" stroke="#fffdf7" stroke-width="1" opacity="0.8" />
+
+              <!-- Left & Right side folds with rounded inner corner -->
+              <path d="M2,28 Q8,18 22,26 L186,136 Q200,145 214,136 L378,26 Q392,18 398,28 L398,298 L2,298 Z" fill="url(#parchmentFront)" stroke="#9b7942" stroke-width="1.2" />
+
+              <!-- Bottom pocket fold with curved corner -->
+              <path d="M2,298 L2,256 Q2,244 14,238 L186,154 Q200,147 214,154 L386,238 Q398,244 398,256 L398,298 Z" fill="url(#parchmentBottom)" stroke="#9b7942" stroke-width="1.2" />
+
+              <!-- Crease highlight & shadow lines -->
+              <line x1="14" y1="240" x2="192" y2="152" stroke="#fffdf7" stroke-width="1.1" opacity="0.7" />
+              <line x1="386" y1="240" x2="208" y2="152" stroke="#fffdf7" stroke-width="1.1" opacity="0.7" />
             </svg>
 
-            <!-- Top triangular flap -->
-            <svg class="envelope-svg envelope-flap-svg" viewBox="0 0 400 300" aria-hidden="true">
-              <defs>
-                <linearGradient id="envFlapGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#efe5d1" />
-                  <stop offset="100%" stop-color="#dac8a5" />
-                </linearGradient>
-              </defs>
-              <polygon points="2,2 398,2 200,174" fill="url(#envFlapGrad)" stroke="#b89858" stroke-width="1.8" stroke-linejoin="round" />
-              <polygon points="2,2 398,2 200,174" fill="none" stroke="#fffdf7" stroke-width="1" opacity="0.65" />
-            </svg>
+            <!-- Top flap -->
+            <div class="envelope-flap-wrap">
+              <svg class="envelope-flap-svg" viewBox="0 0 400 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="parchmentFlap" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f6ebd3" />
+                    <stop offset="50%" stop-color="#e5cfa2" />
+                    <stop offset="100%" stop-color="#c9a468" />
+                  </linearGradient>
+                </defs>
+                <polygon points="2,2 398,2 200,164" fill="url(#parchmentFlap)" stroke="#8e6c38" stroke-width="1.4" stroke-linejoin="round" filter="url(#flapShadow)" />
+                <line x1="4" y1="3" x2="198" y2="161" stroke="#fffdf7" stroke-width="1.1" opacity="0.72" />
+                <line x1="396" y1="3" x2="202" y2="161" stroke="#7c5b2a" stroke-width="1.1" opacity="0.45" />
+              </svg>
+            </div>
 
+            <!-- Organic crimson wax seal -->
             <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
-              C
+              <svg class="wax-seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxBody" cx="38%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#b83434" />
+                    <stop offset="55%" stop-color="#7c1919" />
+                    <stop offset="100%" stop-color="#480b0b" />
+                  </radialGradient>
+                </defs>
+                <!-- Irregular melted wax rim -->
+                <path
+                  d="M50,10 C61,9 70,15 78,22 C86,29 91,39 89,50 C87,60 88,71 79,78 C71,85 60,91 49,89 C38,87 27,89 19,80 C12,72 9,60 12,49 C15,38 14,26 23,19 C31,13 40,11 50,10 Z"
+                  fill="#5a0d0d"
+                />
+                <path
+                  d="M50,14 C59,13 68,18 75,25 C82,31 85,40 84,50 C82,59 83,68 76,75 C69,81 59,86 49,84 C39,82 30,84 23,76 C17,69 14,59 17,49 C19,39 18,29 26,23 C33,17 41,15 50,14 Z"
+                  fill="url(#waxBody)"
+                  stroke="#9c2c2c"
+                  stroke-width="1.4"
+                />
+                <!-- Stamped inner ring & emblem -->
+                <circle cx="50" cy="50" r="24" fill="none" stroke="#3e0808" stroke-width="1.6" opacity="0.7" />
+                <circle cx="50" cy="50" r="22.5" fill="none" stroke="#c75252" stroke-width="0.8" opacity="0.45" />
+                <path
+                  d="M42,56 C39,47 45,37 54,37 C60,37 64,42 62,48 C60,53 53,55 49,52 C46,50 47,45 51,45"
+                  fill="none"
+                  stroke="#3b0707"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  opacity="0.78"
+                />
+              </svg>
             </button>
           </div>
         </div>
@@ -908,7 +989,7 @@
           letterModal.setAttribute("aria-hidden", "false");
           syncBodyScrollLock();
           startTypewriter(false);
-        }, 560);
+        }, 680);
 
         if (!isPlaying) {
           startMusic();
@@ -928,7 +1009,7 @@
         envelopeBox.classList.add("is-closing");
         closeTimeout = setTimeout(() => {
           envelopeBox.classList.remove("is-closing");
-        }, 680);
+        }, 880);
       }
 
       document.addEventListener("DOMContentLoaded", function () {
