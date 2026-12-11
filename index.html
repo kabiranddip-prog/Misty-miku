@@ -308,18 +308,23 @@
       color: var(--emerald);
     }
 
-    .envelope-box {
+    .envelope-stage {
       position: relative;
       width: 100%;
       max-width: 390px;
-      aspect-ratio: 4 / 3;
       margin: 0 auto 18px;
+      padding-top: 58px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
       background: #e9dec8;
       border: 1px solid var(--brass);
       border-radius: 4px;
       box-shadow: 0 12px 26px rgba(20, 41, 33, 0.14);
       cursor: pointer;
-      overflow: hidden;
       perspective: 900px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -329,23 +334,73 @@
       box-shadow: 0 16px 30px rgba(20, 41, 33, 0.18);
     }
 
-    /* Solid vintage envelope body & animated top flap */
+    /* Back of envelope */
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: #e5d8be;
+      background: #dfd0b2;
+      border-radius: 3px;
       z-index: 1;
     }
 
-    .envelope-side-folds {
+    /* Letter sheet that slides up out of the envelope */
+    .letter-slide-card {
       position: absolute;
-      inset: 0;
-      background: #ede3cd;
-      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+      left: 8%;
+      right: 8%;
+      top: 16%;
+      bottom: 8%;
+      background: var(--vellum);
+      border: 1px solid rgba(176, 141, 76, 0.6);
+      border-radius: 3px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(20, 41, 33, 0.14);
+      transform: translateY(22%);
+      opacity: 0;
       z-index: 2;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
     }
 
+    .letter-slide-salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .letter-slide-lines {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .letter-slide-lines span {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(85, 96, 90, 0.25);
+    }
+
+    .letter-slide-lines span:last-child {
+      width: 68%;
+    }
+
+    /* Front lower pocket of envelope (stays in front of lower letter edge) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: #ece2cc;
+      clip-path: polygon(0 100%, 0 38%, 50% 68%, 100% 38%, 100% 100%);
+      border-radius: 0 0 3px 3px;
+      z-index: 3;
+    }
+
+    /* Top triangular flap */
     .envelope-flap {
       position: absolute;
       inset: 0;
@@ -354,11 +409,11 @@
       border-bottom: 1px solid rgba(176, 141, 76, 0.5);
       transform-origin: top center;
       transform: rotateX(0deg);
-      opacity: 1;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-      z-index: 3;
+      z-index: 4;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Wax seal */
     .wax-seal-btn {
       position: absolute;
       left: 50%;
@@ -377,20 +432,20 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      z-index: 4;
+      z-index: 5;
       opacity: 1;
       box-shadow: 0 6px 16px rgba(88, 17, 17, 0.38);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
 
     .wax-seal-btn:hover {
       transform: translate(-50%, -50%) scale(1.06);
     }
 
-    /* Opening animation */
+    /* Opening state: flap opens and letter slides up out of the envelope */
     .envelope-box.is-open .envelope-flap {
       transform: rotateX(-165deg);
-      opacity: 0.15;
+      z-index: 1;
     }
 
     .envelope-box.is-open .wax-seal-btn {
@@ -399,17 +454,35 @@
       pointer-events: none;
     }
 
-    /* Closing animation (when .is-closing is briefly applied on close) */
+    .envelope-box.is-open .letter-slide-card {
+      opacity: 1;
+      transform: translateY(-34%);
+      z-index: 2;
+      transition:
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+        opacity 0.22s ease 0.1s;
+    }
+
+    /* Closing state: letter slides back down and flap folds shut */
+    .envelope-box.is-closing .letter-slide-card {
+      opacity: 0;
+      transform: translateY(22%);
+      z-index: 2;
+      transition:
+        transform 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.32s ease 0.08s;
+    }
+
     .envelope-box.is-closing .envelope-flap {
       transform: rotateX(0deg);
-      opacity: 1;
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+      z-index: 4;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) 0.16s;
     }
 
     .envelope-box.is-closing .wax-seal-btn {
       transform: translate(-50%, -50%) scale(1);
       opacity: 1;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.3s ease 0.12s;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.28s ease 0.35s;
     }
 
     .envelope-hint {
@@ -606,13 +679,25 @@
         <div class="panel-kicker">SEALED IN CRIMSON WAX</div>
         <h2 class="panel-heading">A Letter For You</h2>
 
-        <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Open love letter envelope">
-          <div class="envelope-back"></div>
-          <div class="envelope-side-folds"></div>
-          <div class="envelope-flap"></div>
-          <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
-            C
-          </button>
+        <div class="envelope-stage">
+          <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Open love letter envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter-slide-card" aria-hidden="true">
+              <div id="slide-salutation" class="letter-slide-salutation">Dearest Love,</div>
+              <div class="letter-slide-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
+              C
+            </button>
+          </div>
         </div>
 
         <p class="envelope-hint">Tap the crimson seal or envelope to unfold</p>
@@ -675,6 +760,7 @@
         document.getElementById("portrait-img").src = state.photoDataUrl;
         document.getElementById("portrait-caption-text").textContent = state.caption;
         document.getElementById("music-track-title").textContent = state.songTitle;
+        document.getElementById("slide-salutation").textContent = state.salutation;
         document.getElementById("modal-salutation").textContent = state.salutation;
         document.getElementById("modal-signature").textContent = state.signature;
       }
@@ -795,7 +881,7 @@
           letterModal.setAttribute("aria-hidden", "false");
           syncBodyScrollLock();
           startTypewriter(false);
-        }, 320);
+        }, 560);
 
         if (!isPlaying) {
           startMusic();
@@ -811,12 +897,12 @@
         letterModal.setAttribute("aria-hidden", "true");
         syncBodyScrollLock();
 
-        // Trigger smooth closing animation on the envelope
+        // Slide letter back into envelope and fold flap closed
         envelopeBox.classList.remove("is-open");
         envelopeBox.classList.add("is-closing");
         closeTimeout = setTimeout(() => {
           envelopeBox.classList.remove("is-closing");
-        }, 550);
+        }, 680);
       }
 
       document.addEventListener("DOMContentLoaded", function () {
