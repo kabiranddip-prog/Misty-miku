@@ -320,14 +320,16 @@
       box-shadow: 0 12px 26px rgba(20, 41, 33, 0.14);
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.22s ease;
+      perspective: 900px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .envelope-box:hover {
       transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(20, 41, 33, 0.18);
     }
 
-    /* Solid vintage envelope body & top flap */
+    /* Solid vintage envelope body & animated top flap */
     .envelope-back {
       position: absolute;
       inset: 0;
@@ -341,6 +343,7 @@
       background: #ede3cd;
       clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
       z-index: 2;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-flap {
@@ -350,20 +353,17 @@
       clip-path: polygon(0 0, 100% 0, 50% 58%);
       border-bottom: 1px solid rgba(176, 141, 76, 0.5);
       transform-origin: top center;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform: rotateX(0deg);
+      opacity: 1;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
       z-index: 3;
-    }
-
-    .envelope-box.is-open .envelope-flap {
-      transform: rotateX(165deg);
-      opacity: 0.35;
     }
 
     .wax-seal-btn {
       position: absolute;
       left: 50%;
       top: 56%;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) scale(1);
       width: 68px;
       height: 68px;
       border-radius: 50%;
@@ -378,12 +378,38 @@
       place-items: center;
       cursor: pointer;
       z-index: 4;
+      opacity: 1;
       box-shadow: 0 6px 16px rgba(88, 17, 17, 0.38);
-      transition: transform 0.2s ease, opacity 0.3s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
     .wax-seal-btn:hover {
       transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* Opening animation */
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(-165deg);
+      opacity: 0.15;
+    }
+
+    .envelope-box.is-open .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Closing animation (when .is-closing is briefly applied on close) */
+    .envelope-box.is-closing .envelope-flap {
+      transform: rotateX(0deg);
+      opacity: 1;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    }
+
+    .envelope-box.is-closing .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.3s ease 0.12s;
     }
 
     .envelope-hint {
@@ -424,10 +450,13 @@
       padding: 18px;
       background: rgba(13, 28, 22, 0.72);
       backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
     }
 
     .modal-backdrop.is-open {
       display: flex;
+      opacity: 1;
     }
 
     .modal-dialog {
@@ -441,6 +470,12 @@
       padding: 26px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       position: relative;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
     }
 
     /* Red-margined vellum letter sheet */
@@ -624,6 +659,8 @@
       let isPlaying = false;
       let audioCtx = null;
       let typewriterTimer = null;
+      let openTimeout = null;
+      let closeTimeout = null;
 
       function syncBodyScrollLock() {
         const anyOpen = document.querySelector(".modal-backdrop.is-open");
@@ -712,6 +749,7 @@
       // Love Letter Modal & Typewriter
       const letterModal = document.getElementById("letter-modal");
       const modalBodyEl = document.getElementById("modal-letter-body");
+      const envelopeBox = document.getElementById("envelope-box");
 
       function stopTypewriter() {
         if (typewriterTimer) {
@@ -744,24 +782,41 @@
       }
 
       function openLetterModal() {
-        document.getElementById("envelope-box").classList.add("is-open");
+        if (openTimeout) clearTimeout(openTimeout);
+        if (closeTimeout) clearTimeout(closeTimeout);
+
+        envelopeBox.classList.remove("is-closing");
+        envelopeBox.classList.add("is-open");
         document.getElementById("modal-salutation").textContent = state.salutation;
         document.getElementById("modal-signature").textContent = state.signature;
-        letterModal.classList.add("is-open");
-        letterModal.setAttribute("aria-hidden", "false");
-        syncBodyScrollLock();
-        startTypewriter(false);
+
+        openTimeout = setTimeout(() => {
+          letterModal.classList.add("is-open");
+          letterModal.setAttribute("aria-hidden", "false");
+          syncBodyScrollLock();
+          startTypewriter(false);
+        }, 320);
+
         if (!isPlaying) {
           startMusic();
         }
       }
 
       function closeLetterModal() {
+        if (openTimeout) clearTimeout(openTimeout);
+        if (closeTimeout) clearTimeout(closeTimeout);
+
         stopTypewriter();
-        document.getElementById("envelope-box").classList.remove("is-open");
         letterModal.classList.remove("is-open");
         letterModal.setAttribute("aria-hidden", "true");
         syncBodyScrollLock();
+
+        // Trigger smooth closing animation on the envelope
+        envelopeBox.classList.remove("is-open");
+        envelopeBox.classList.add("is-closing");
+        closeTimeout = setTimeout(() => {
+          envelopeBox.classList.remove("is-closing");
+        }, 550);
       }
 
       document.addEventListener("DOMContentLoaded", function () {
@@ -773,8 +828,8 @@
         document.getElementById("hero-score-btn").addEventListener("click", startMusic);
 
         // Letter envelope & modal controls
-        document.getElementById("envelope-box").addEventListener("click", openLetterModal);
-        document.getElementById("envelope-box").addEventListener("keydown", (e) => {
+        envelopeBox.addEventListener("click", openLetterModal);
+        envelopeBox.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             openLetterModal();
