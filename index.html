@@ -327,39 +327,16 @@
       transform: translateY(-3px);
     }
 
-    /* Envelope geometric folds */
-    .envelope-flap {
-      position: absolute;
-      inset: 0;
-      background: #dfd1b5;
-      clip-path: polygon(0 0, 100% 0, 50% 56%);
-      border-bottom: 1px solid rgba(176, 141, 76, 0.45);
-      transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
-    }
-
-    .envelope-box.is-open .envelope-flap {
-      transform: rotateX(165deg);
-    }
-
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      background: #ece2cc;
-      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-      z-index: 3;
-    }
-
+    /* Letter card tucked inside envelope until opened */
     .envelope-card-peek {
       position: absolute;
       left: 10%;
       right: 10%;
-      top: 18%;
-      bottom: 14%;
+      top: 46%;
+      bottom: 8%;
       background: var(--vellum);
       border: 1px solid rgba(176, 141, 76, 0.35);
-      padding: 16px;
+      padding: 12px 16px;
       text-align: left;
       font-family: 'Special Elite', monospace;
       font-size: 12px;
@@ -369,13 +346,37 @@
     }
 
     .envelope-box.is-open .envelope-card-peek {
-      transform: translateY(-18px);
+      transform: translateY(-28%);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      background: #ece2cc;
+      clip-path: polygon(0 100%, 0 36%, 50% 66%, 100% 36%, 100% 100%);
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      background: #dfd1b5;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      border-bottom: 1px solid rgba(176, 141, 76, 0.45);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(165deg);
+      z-index: 1;
     }
 
     .wax-seal-btn {
       position: absolute;
       left: 50%;
-      top: 54%;
+      top: 56%;
       transform: translate(-50%, -50%);
       width: 68px;
       height: 68px;
@@ -585,12 +586,12 @@
         <h2 class="panel-heading">A Letter For You</h2>
 
         <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="Open love letter envelope">
-          <div class="envelope-flap"></div>
           <div class="envelope-card-peek">
             <div id="peek-salutation">Dearest Love,</div>
             <p style="margin-top: 8px;">Unseal to read every word...</p>
           </div>
           <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
           <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
             C
           </button>
@@ -775,6 +776,7 @@
 
       function closeLetterModal() {
         stopTypewriter();
+        document.getElementById("envelope-box").classList.remove("is-open");
         letterModal.classList.remove("is-open");
         letterModal.setAttribute("aria-hidden", "true");
         syncBodyScrollLock();
