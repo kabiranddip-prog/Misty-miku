@@ -75,7 +75,7 @@
     .top-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       gap: 10px;
       margin-bottom: 26px;
     }
@@ -85,8 +85,8 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
-      width: 100%;
-      max-width: 360px;
+      flex: 1 1 auto;
+      max-width: 340px;
       padding: 6px 14px 6px 7px;
       border-radius: 999px;
       background: var(--emerald);
@@ -262,13 +262,21 @@
       filter: sepia(0.14) contrast(1.03);
     }
 
-    .portrait-caption {
-      margin: 16px 0 0;
-      text-align: center;
+    .portrait-caption-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .portrait-caption-text {
+      width: 100%;
+      border-bottom: 1px dashed rgba(176, 141, 76, 0.6);
       font-family: 'Special Elite', monospace;
       font-size: 14px;
       color: var(--ink);
-      letter-spacing: 0.02em;
+      padding: 6px 2px;
     }
 
     /* Wax-Sealed Envelope Card */
@@ -551,7 +559,7 @@
       </p>
       <button type="button" id="hero-score-btn" class="score-cta-btn">
         <span>◎</span>
-        <span>PLAY OUR SONG</span>
+        <span>PLAY PIANO &amp; TYPEWRITER SCORE</span>
       </button>
     </section>
 
@@ -560,10 +568,13 @@
       <section class="portrait-card" aria-label="Her portrait">
         <div class="portrait-mat">
           <div class="portrait-frame">
-            <img id="portrait-img" src="./IMG_20260214_22561622.jpeg" alt="My Love" />
+            <img id="portrait-img" src="./IMG_20260214_22561622.jpeg" alt="Her portrait" />
           </div>
         </div>
-        <p id="portrait-caption" class="portrait-caption">Golden hour by the garden, 1935</p>
+
+        <div class="portrait-caption-row">
+          <div id="portrait-caption-text" class="portrait-caption-text">Golden hour by the garden, 1935</div>
+        </div>
       </section>
 
       <!-- Wax-Sealed Love Letter -->
@@ -607,12 +618,12 @@
 
   <script>
     (function () {
-      const KEEPSAKE = {
+      const state = {
         dateline: "SURREY, SUMMER 1935 • A BIRTHDAY KEEPSAKE",
         title: "Happy Birthday, My Love",
         subtitle: "Captured in golden afternoon light, keys on heavy vellum, and a letter sealed in crimson wax.",
         caption: "Golden hour by the garden, 1935",
-        photoSrc: "./IMG_20260214_22561622.jpeg",
+        photoDataUrl: "./IMG_20260214_22561622.jpeg",
         songSrc: "./ithinkiloveyou.mp3",
         songTitle: "I Think I Love You",
         salutation: "Dearest Love,",
@@ -621,9 +632,8 @@
         signature: "Yours always,"
       };
 
-      const songAudio = new Audio(KEEPSAKE.songSrc);
-      songAudio.loop = true;
-      songAudio.preload = "auto";
+      const customAudioEl = new Audio(state.songSrc);
+      customAudioEl.loop = true;
 
       let isPlaying = false;
       let audioCtx = null;
@@ -635,16 +645,16 @@
       }
 
       function renderAll() {
-        document.title = `${KEEPSAKE.title} — 1935 Keepsake`;
-        document.getElementById("hero-dateline").textContent = KEEPSAKE.dateline;
-        document.getElementById("hero-title").textContent = KEEPSAKE.title;
-        document.getElementById("hero-subtitle").textContent = KEEPSAKE.subtitle;
-        document.getElementById("portrait-img").src = KEEPSAKE.photoSrc;
-        document.getElementById("portrait-caption").textContent = KEEPSAKE.caption;
-        document.getElementById("music-track-title").textContent = KEEPSAKE.songTitle;
-        document.getElementById("peek-salutation").textContent = KEEPSAKE.salutation;
-        document.getElementById("modal-salutation").textContent = KEEPSAKE.salutation;
-        document.getElementById("modal-signature").textContent = KEEPSAKE.signature;
+        document.title = `${state.title} — 1935 Keepsake`;
+        document.getElementById("hero-dateline").textContent = state.dateline;
+        document.getElementById("hero-title").textContent = state.title;
+        document.getElementById("hero-subtitle").textContent = state.subtitle;
+        document.getElementById("portrait-img").src = state.photoDataUrl;
+        document.getElementById("portrait-caption-text").textContent = state.caption;
+        document.getElementById("music-track-title").textContent = state.songTitle;
+        document.getElementById("peek-salutation").textContent = state.salutation;
+        document.getElementById("modal-salutation").textContent = state.salutation;
+        document.getElementById("modal-signature").textContent = state.signature;
       }
 
       function ensureAudioContext() {
@@ -678,7 +688,7 @@
         filter.frequency.setValueAtTime(2200, now);
 
         const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.setValueAtTime(0.045, now);
 
         noise.connect(filter);
         filter.connect(gain);
@@ -690,21 +700,19 @@
         const toggleBtn = document.getElementById("music-toggle-btn");
         const statusEl = document.getElementById("music-status-text");
         toggleBtn.textContent = isPlaying ? "❚❚" : "▶";
-        statusEl.textContent = isPlaying ? "Now playing" : "Tap play to listen";
+        statusEl.textContent = isPlaying ? "Playing song" : "Tap play to listen";
       }
 
       function startMusic() {
-        songAudio.play().then(() => {
+        customAudioEl.play().then(() => {
           isPlaying = true;
           updateMusicUi();
-        }).catch(() => {
-          document.getElementById("music-status-text").textContent = "Tap play again to start audio";
-        });
+        }).catch(() => {});
       }
 
       function pauseMusic() {
-        songAudio.pause();
         isPlaying = false;
+        customAudioEl.pause();
         updateMusicUi();
       }
 
@@ -729,7 +737,7 @@
 
       function startTypewriter(instant = false) {
         stopTypewriter();
-        const fullText = KEEPSAKE.letterBody || "";
+        const fullText = state.letterBody || "";
         if (instant) {
           modalBodyEl.textContent = fullText;
           return;
@@ -752,8 +760,8 @@
 
       function openLetterModal() {
         document.getElementById("envelope-box").classList.add("is-open");
-        document.getElementById("modal-salutation").textContent = KEEPSAKE.salutation;
-        document.getElementById("modal-signature").textContent = KEEPSAKE.signature;
+        document.getElementById("modal-salutation").textContent = state.salutation;
+        document.getElementById("modal-signature").textContent = state.signature;
         letterModal.classList.add("is-open");
         letterModal.setAttribute("aria-hidden", "false");
         syncBodyScrollLock();
@@ -774,14 +782,11 @@
         renderAll();
         updateMusicUi();
 
-        songAudio.addEventListener("ended", () => {
-          isPlaying = false;
-          updateMusicUi();
-        });
-
+        // Music controls
         document.getElementById("music-toggle-btn").addEventListener("click", toggleMusic);
         document.getElementById("hero-score-btn").addEventListener("click", startMusic);
 
+        // Letter envelope & modal controls
         document.getElementById("envelope-box").addEventListener("click", openLetterModal);
         document.getElementById("envelope-box").addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -803,6 +808,7 @@
           if (e.target === letterModal) closeLetterModal();
         });
 
+        // Escape closes modal
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape" && letterModal.classList.contains("is-open")) {
             closeLetterModal();
