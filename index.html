@@ -653,7 +653,7 @@
           ▶
         </button>
         <div class="music-meta">
-          <div id="music-track-title" class="music-title">Can't Help Falling in Love</div>
+          <div id="music-track-title" class="music-title">Can't Help Falling In Love</div>
           <div id="music-status-text" class="music-status">Tap play to listen</div>
         </div>
       </div>
@@ -843,11 +843,16 @@
         salutation: "Dearest Miku,",
         letterBody:
           "To My Beloved Dream.\n\nI hope this letter finds you in good health.\n\nYou once told me about your dream of a zombie apocalypse. I wish the zombie apocalypse would happen tomorrow. Then I could take the next train, arrive at your doorstep, and say, \"Come with me, Misty. Let us run away and find a safe shelter somewhere, far from the chaos of the world. Then we can love as desperately as we could, because there may never be another tomorrow. We don't have to save our kisses. I could love you without hesitation, without restraint, and without the fear of what comes next.\"\n\nIn my dreams, I kiss your clitoris, grab your boobies, and explore every part of you. Then I lose myself in your warmth between your thighs. Just that we kept on merging into one another, I was you, you were me.\n\nYou often ask me whether I love you or not. There is nothing in my mind as clear and certain as the fact that I love you. A passionate love. And you will be loved as long as my lungs draw breath. I belong to you; there is really no other way of expressing it, and that is not strong enough.",
-        signature: "Your Dreamer,"
+        signature: "Forever your foolish dreamer,"
       };
 
       const customAudioEl = new Audio(state.songSrc);
       customAudioEl.loop = true;
+      customAudioEl.preload = "auto";
+      customAudioEl.addEventListener("error", () => {
+        const statusEl = document.getElementById("music-status-text");
+        if (statusEl) statusEl.textContent = "Audio file not found";
+      });
 
       let isPlaying = false;
       let audioCtx = null;
@@ -923,7 +928,10 @@
         customAudioEl.play().then(() => {
           isPlaying = true;
           updateMusicUi();
-        }).catch(() => {});
+        }).catch(() => {
+          const statusEl = document.getElementById("music-status-text");
+          if (statusEl) statusEl.textContent = "Couldn't play audio";
+        });
       }
 
       function pauseMusic() {
