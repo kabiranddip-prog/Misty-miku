@@ -681,7 +681,7 @@
         </div>
 
         <div class="portrait-caption-row">
-          <div id="portrait-caption-text" class="portrait-caption-text">An unattainable dream</div>
+          <div id="portrait-caption-text" class="portrait-caption-text">A goddess disguised as a mortal</div>
         </div>
       </section>
 
@@ -726,4 +726,338 @@
               <div class="letter-slide-lines">
                 <span></span>
                 <span></span>
-                <span></sp
+                <span></span>
+              </div>
+            </div>
+
+            <!-- Front side & bottom flaps with curved corners matching reference -->
+            <svg class="envelope-svg envelope-front-svg" viewBox="0 0 400 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="parchmentFront" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5e9cf" />
+                  <stop offset="55%" stop-color="#e7d2a7" />
+                  <stop offset="100%" stop-color="#cfa96c" />
+                </linearGradient>
+                <linearGradient id="parchmentBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ebd7b0" />
+                  <stop offset="100%" stop-color="#cca76a" />
+                </linearGradient>
+              </defs>
+
+              <!-- Left & Right side folds with rounded inner corner -->
+              <path d="M2,28 Q8,18 22,26 L186,136 Q200,145 214,136 L378,26 Q392,18 398,28 L398,298 L2,298 Z" fill="url(#parchmentFront)" stroke="#9b7942" stroke-width="1.2" />
+
+              <!-- Bottom pocket fold with curved corner -->
+              <path d="M2,298 L2,256 Q2,244 14,238 L186,154 Q200,147 214,154 L386,238 Q398,244 398,256 L398,298 Z" fill="url(#parchmentBottom)" stroke="#9b7942" stroke-width="1.2" />
+
+              <!-- Crease highlight & shadow lines -->
+              <line x1="14" y1="240" x2="192" y2="152" stroke="#fffdf7" stroke-width="1.1" opacity="0.7" />
+              <line x1="386" y1="240" x2="208" y2="152" stroke="#fffdf7" stroke-width="1.1" opacity="0.7" />
+            </svg>
+
+            <!-- Top flap -->
+            <div class="envelope-flap-wrap">
+              <svg class="envelope-flap-svg" viewBox="0 0 400 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="parchmentFlap" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f6ebd3" />
+                    <stop offset="50%" stop-color="#e5cfa2" />
+                    <stop offset="100%" stop-color="#c9a468" />
+                  </linearGradient>
+                </defs>
+                <polygon points="2,2 398,2 200,164" fill="url(#parchmentFlap)" stroke="#8e6c38" stroke-width="1.4" stroke-linejoin="round" filter="url(#flapShadow)" />
+                <line x1="4" y1="3" x2="198" y2="161" stroke="#fffdf7" stroke-width="1.1" opacity="0.72" />
+                <line x1="396" y1="3" x2="202" y2="161" stroke="#7c5b2a" stroke-width="1.1" opacity="0.45" />
+              </svg>
+            </div>
+
+            <!-- Organic crimson wax seal -->
+            <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Break wax seal and open letter">
+              <svg class="wax-seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxBody" cx="38%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#b83434" />
+                    <stop offset="55%" stop-color="#7c1919" />
+                    <stop offset="100%" stop-color="#480b0b" />
+                  </radialGradient>
+                </defs>
+                <!-- Irregular melted wax rim -->
+                <path
+                  d="M50,10 C61,9 70,15 78,22 C86,29 91,39 89,50 C87,60 88,71 79,78 C71,85 60,91 49,89 C38,87 27,89 19,80 C12,72 9,60 12,49 C15,38 14,26 23,19 C31,13 40,11 50,10 Z"
+                  fill="#5a0d0d"
+                />
+                <path
+                  d="M50,14 C59,13 68,18 75,25 C82,31 85,40 84,50 C82,59 83,68 76,75 C69,81 59,86 49,84 C39,82 30,84 23,76 C17,69 14,59 17,49 C19,39 18,29 26,23 C33,17 41,15 50,14 Z"
+                  fill="url(#waxBody)"
+                  stroke="#9c2c2c"
+                  stroke-width="1.4"
+                />
+                <!-- Stamped inner ring & emblem -->
+                <circle cx="50" cy="50" r="24" fill="none" stroke="#3e0808" stroke-width="1.6" opacity="0.7" />
+                <circle cx="50" cy="50" r="22.5" fill="none" stroke="#c75252" stroke-width="0.8" opacity="0.45" />
+                <path
+                  d="M42,56 C39,47 45,37 54,37 C60,37 64,42 62,48 C60,53 53,55 49,52 C46,50 47,45 51,45"
+                  fill="none"
+                  stroke="#3b0707"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  opacity="0.78"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="envelope-hint">Tap the crimson seal or envelope to unfold</p>
+        <button type="button" id="open-letter-btn" class="open-letter-link">Read Letter</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Love Letter Reader Modal -->
+  <div id="letter-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-salutation">
+    <div class="modal-dialog">
+      <div class="letter-sheet">
+        <h3 id="modal-salutation" class="letter-salutation">Dearest Miku,</h3>
+        <div id="modal-letter-body" class="letter-body"></div>
+        <div id="modal-signature" class="letter-signature">Your Faithful Worshiper,</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="letter-show-all-btn" class="btn-secondary">Show All</button>
+        <button type="button" id="letter-replay-btn" class="btn-secondary">Replay</button>
+        <button type="button" id="letter-close-btn" class="btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        dateline: "A thousand wishes for the soul I adore",
+        title: "A Toast To Your Existence, My Dearest.",
+        subtitle: "To me, the one basking in infinite glory is you; the one fallen from grace is also you. What matters is you, and not the state of you.",
+        caption: "A goddess disguised as a mortal.",
+        photoDataUrl: "./IMG_20260214_22561622.jpeg",
+        songSrc: "./canthelp.mp3",
+        songTitle: "Can't Help Falling In Love",
+        salutation: "Dearest Miku,",
+        letterBody:
+          "To My Beloved Dream.\n\nI hope this letter finds you in good health.\n\nYou once told me about your dream of a zombie apocalypse. I wish the zombie apocalypse would happen tomorrow. Then I could take the next train, arrive at your doorstep, and say, \"Come with me, Misty. Let us run away and find a safe shelter somewhere, far from the chaos of the world. Then we can love as desperately as we could, because there may never be another tomorrow. We don't have to save our kisses. I could love you without hesitation, without restraint, and without the fear of what comes next.\"\n\nIn my dreams, I kiss your clitoris, grab your boobies, and explore every part of you. Then I lose myself in your warmth between your thighs. Just that we kept on merging into one another, I was you, you were me.\n\nYou often ask me whether I love you or not. There is nothing in my mind as clear and certain as the fact that I love you. A passionate love. And you will be loved as long as my lungs draw breath. I belong to you; there is really no other way of expressing it, and that is not strong enough.",
+        signature: "Your Faithful Worshiper,"
+      };
+
+      const customAudioEl = new Audio(state.songSrc);
+      customAudioEl.loop = true;
+      customAudioEl.preload = "auto";
+      customAudioEl.addEventListener("error", () => {
+        const statusEl = document.getElementById("music-status-text");
+        if (statusEl) statusEl.textContent = "Audio file not found";
+      });
+
+      let isPlaying = false;
+      let audioCtx = null;
+      let typewriterTimer = null;
+      let openTimeout = null;
+      let closeTimeout = null;
+
+      function syncBodyScrollLock() {
+        const anyOpen = document.querySelector(".modal-backdrop.is-open");
+        document.body.classList.toggle("modal-open", Boolean(anyOpen));
+      }
+
+      function renderAll() {
+        document.title = `${state.title} — 1935 Keepsake`;
+        document.getElementById("hero-dateline").textContent = state.dateline;
+        document.getElementById("hero-title").textContent = state.title;
+        document.getElementById("hero-subtitle").textContent = state.subtitle;
+        document.getElementById("portrait-img").src = state.photoDataUrl;
+        document.getElementById("portrait-caption-text").textContent = state.caption;
+        document.getElementById("music-track-title").textContent = state.songTitle;
+        document.getElementById("slide-salutation").textContent = state.salutation;
+        document.getElementById("modal-salutation").textContent = state.salutation;
+        document.getElementById("modal-signature").textContent = state.signature;
+      }
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTypewriterClick() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.018);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(2200, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.045, now);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      }
+
+      function updateMusicUi() {
+        const toggleBtn = document.getElementById("music-toggle-btn");
+        const statusEl = document.getElementById("music-status-text");
+        toggleBtn.textContent = isPlaying ? "❚❚" : "▶";
+        statusEl.textContent = isPlaying ? "Playing song" : "Tap play to listen";
+      }
+
+      function startMusic() {
+        customAudioEl.play().then(() => {
+          isPlaying = true;
+          updateMusicUi();
+        }).catch(() => {
+          const statusEl = document.getElementById("music-status-text");
+          if (statusEl) statusEl.textContent = "Couldn't play audio";
+        });
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        customAudioEl.pause();
+        updateMusicUi();
+      }
+
+      function toggleMusic() {
+        if (isPlaying) {
+          pauseMusic();
+        } else {
+          startMusic();
+        }
+      }
+
+      // Love Letter Modal & Typewriter
+      const letterModal = document.getElementById("letter-modal");
+      const modalBodyEl = document.getElementById("modal-letter-body");
+      const envelopeBox = document.getElementById("envelope-box");
+
+      function stopTypewriter() {
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+      }
+
+      function startTypewriter(instant = false) {
+        stopTypewriter();
+        const fullText = state.letterBody || "";
+        if (instant) {
+          modalBodyEl.textContent = fullText;
+          return;
+        }
+        modalBodyEl.textContent = "";
+        let idx = 0;
+        typewriterTimer = setInterval(() => {
+          if (idx >= fullText.length) {
+            stopTypewriter();
+            return;
+          }
+          const ch = fullText.charAt(idx);
+          modalBodyEl.textContent += ch;
+          if (ch !== " " && ch !== "\n" && idx % 3 === 0) {
+            playTypewriterClick();
+          }
+          idx += 1;
+        }, 28);
+      }
+
+      function openLetterModal() {
+        if (openTimeout) clearTimeout(openTimeout);
+        if (closeTimeout) clearTimeout(closeTimeout);
+
+        envelopeBox.classList.remove("is-closing");
+        envelopeBox.classList.add("is-open");
+        document.getElementById("modal-salutation").textContent = state.salutation;
+        document.getElementById("modal-signature").textContent = state.signature;
+
+        openTimeout = setTimeout(() => {
+          letterModal.classList.add("is-open");
+          letterModal.setAttribute("aria-hidden", "false");
+          syncBodyScrollLock();
+          startTypewriter(false);
+        }, 680);
+
+        if (!isPlaying) {
+          startMusic();
+        }
+      }
+
+      function closeLetterModal() {
+        if (openTimeout) clearTimeout(openTimeout);
+        if (closeTimeout) clearTimeout(closeTimeout);
+
+        stopTypewriter();
+        letterModal.classList.remove("is-open");
+        letterModal.setAttribute("aria-hidden", "true");
+        syncBodyScrollLock();
+
+        envelopeBox.classList.remove("is-open");
+        envelopeBox.classList.add("is-closing");
+        closeTimeout = setTimeout(() => {
+          envelopeBox.classList.remove("is-closing");
+        }, 880);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderAll();
+        updateMusicUi();
+
+        // Music controls
+        document.getElementById("music-toggle-btn").addEventListener("click", toggleMusic);
+        document.getElementById("hero-score-btn").addEventListener("click", startMusic);
+
+        // Letter envelope & modal controls
+        envelopeBox.addEventListener("click", openLetterModal);
+        envelopeBox.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLetterModal();
+          }
+        });
+        document.getElementById("wax-seal-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLetterModal();
+        });
+        document.getElementById("open-letter-btn").addEventListener("click", openLetterModal);
+
+        document.getElementById("letter-show-all-btn").addEventListener("click", () => startTypewriter(true));
+        document.getElementById("letter-replay-btn").addEventListener("click", () => startTypewriter(false));
+        document.getElementById("letter-close-btn").addEventListener("click", closeLetterModal);
+
+        letterModal.addEventListener("click", (e) => {
+          if (e.target === letterModal) closeLetterModal();
+        });
+
+        // Escape closes modal
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && letterModal.classList.contains("is-open")) {
+            closeLetterModal();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
